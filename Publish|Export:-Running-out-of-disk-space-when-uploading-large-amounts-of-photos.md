@@ -6,5 +6,5 @@ If you cannot free up enough diskspace for the whole collection you may proceed 
 * Use the **Publish** instead of the **Export** mechanism
 * **start with a small collection** (smart or normal): e.g. some thousand photos and publish/upload it
 * **grow the collection** and publish it repeatedly until the collection is complete
-* if you have **already exported a bunch of photos** via Export, you don't need to upload them all again: use the **"Find existing"** publish mode to move photos in your collection that are already in PhotoStation from "unpublished" to "published" (this mode won't grow the photo backlog, since it is comparable fast). 
+* if you have **already exported a bunch of photos** via Export, you don't need to upload them again via Publish to get them to status "Published": use the **"Find existing"** publish mode to move photos in your collection that are already in PhotoStation from "unpublished" to "published" (this mode won't grow the photo backlog, since it is comparable fast). 
 
