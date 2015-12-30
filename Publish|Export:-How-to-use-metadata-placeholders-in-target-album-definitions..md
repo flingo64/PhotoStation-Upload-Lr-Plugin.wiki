@@ -6,13 +6,17 @@ There are two different kinds od metadata placeholders:<br>
 where __\<format\>__ is a date-time format string that may contain the following special strings representing various date elements:<br>
 __%B, %b, %m, %d, %e, %j, %y, %Y, %H, %1H, %I, %1I, %M, %S, %p, %P, %%__<br><br>
 This placeholder will be substituted by the specified date elements of the capture date (DateTimeOriginal) of the processed photo/video.<br><br>
-For a detailed description of the special formating strings, please refer to the documentation of the Lightroom SDK 5: LrDate.timeToUserFormat() (Copyright by Adobe Adobe Systems Incorporated)
+For a detailed description of the special formating strings, please refer to the documentation of the<br>
+__Lightroom SDK 5: LrDate.timeToUserFormat()__ (Copyright by Adobe Adobe Systems Incorporated)<br>
+or look [here](http://lightroomsolutions.com/sdk/modules/LrDate.html#LrDate.timeToUserFormat).
 	
 * __{LrFM:\<key\>}__<br> 
 where __\<key\>__ is any of the following strings:<br>
 __keywordTags, keywordTagsForExport, fileName, copyName, folderName, fileSize, fileType, rating, label, title, caption, dimensions, croppedDimensions, exposure, shutterSpeed, aperture, brightnessValue, exposureBias, flash, exposureProgram, meteringMode, isoSpeedRating, focalLength, focalLength35mm, lens, subjectDistance, dateTimeOriginal, dateTimeDigitized, dateTime, cameraMake, cameraModel, cameraSerialNumber, artist, software, gps, gpsAltitude, creator, creatorJobTitle, creatorAddress, creatorCity, creatorStateProvince, creatorPostalCode, creatorCountry, creatorPhone, creatorEmail, creatorUrl, headline, iptcSubjectCode, descriptionWriter, iptcCategory, iptcOtherCategories, dateCreated, intellectualGenre, scene, location, city, stateProvince, country, isoCountryCode, jobIdentifier, instructions, provider, source, copyright, copyrightState, rightsUsageTerms, copyrightInfoUrl, personShown, nameOfOrgShown, codeOfOrgShown, event, additionalModelInfo, modelAge, minorModelAge, modelReleaseStatus, modelReleaseID, com.adobe.imageSupplierImageId, maxAvailWidth, maxAvailHeight, sourceType, propertyReleaseID, propertyReleaseStatus, digImageGUID, plusVersion__<br><br>
 This placeholder will be substituted by the specified metadata of the processed photo/video.<br><br>
-For a detailed description of the meaning of the keys, please refer to the documentation of the Lightroom SDK 5: LrPhoto - photo:getFormattedMetadata() (Copyright by Adobe Adobe Systems Incorporated)
+For a detailed description of the meaning of the keys, please refer to the documentation of the<br>
+__Lightroom SDK 5: LrPhoto - photo:getFormattedMetadata()__ (Copyright by Adobe Adobe Systems Incorporated)<br>
+or look [here](http://lightroomsolutions.com/sdk/modules/LrPhoto.html#photo:getFormattedMetadata).
 
 __Examples__:<br>
 * Target Album:__{Date %Y}/{Date %m}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
