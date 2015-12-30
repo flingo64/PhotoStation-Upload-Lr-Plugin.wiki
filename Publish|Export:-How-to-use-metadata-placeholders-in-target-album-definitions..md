@@ -21,7 +21,7 @@ or look [here](http://lightroomsolutions.com/sdk/modules/LrPhoto.html#photo:getF
 __Examples__:<br>
 * Target Album:__{Date %Y}/{Date %m}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
 * Target Album:__{Date %Y/%m}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
-* Target Album:__{Date %y-%b}/{Date %d}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__15-07/06__'<br>
+* Target Album:__{Date %y-%b}/{Date %d}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__15-Jul/06__'<br>
 * Target Album:__{LrFM:cameraModel}/{isoSpeedRating}__<br>Photo: camera=Canon EOS 6D, ISO: 125<br>--\> Upload to Album: '__Canon EOS 6D/ISO 125__'<br>
 	
 __Important Note__:<br>
