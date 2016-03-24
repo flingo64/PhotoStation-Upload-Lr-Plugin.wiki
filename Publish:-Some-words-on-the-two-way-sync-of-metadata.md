@@ -23,7 +23,7 @@ The goal of Photo StatLr is to support the two-way synchronization of all photo/
 - __color label__ (translated single value metadata): translated to a PS general tag '+color' (e.g. '+yellow', '+red', etc.)
 - __rating__ (translated single value metadata): translated to a PS general tag '*', ..., '*****' --\> will be synced to photo and downloade to the Comments panel
 - __comments__ (multiple value metadata): downloaded only to the Comments panel of a published photo in Lr, not snced to the photo itself
-- person tags (multiple value metadata): since there is no Lr API to import face regions person tags are download to the orginal photo (via exiftool). You will need to reload the metadata for those photos to Lr afterwards manually. Be sure, that you have enabled the general Lr setting __'[x] Automatically write changes to XMP'__  enabled, otherwise you will loose your metadata modifications when reloading the metadata
+- __person tags__ (multiple value metadata): since there is no Lr API to import face regions, PS person tags are download __to the orginal photo__ (via exiftool). You will need to __reload the metadata for those photos to Lr__ afterwards manually. Be sure, that you have enabled the general Lr setting __'[x] Automatically write changes to XMP'__  enabled, otherwise you will loose your metadata modifications when reloading the metadata
 
 The following items are currently not supported:
 - geo tags
