@@ -63,9 +63,35 @@ Two Take-aways:
 - comments can only be removed via PS, when you "'Refresh Comments' in Lr they will be removed in Lr also
 - if a (single or multiple value) metadata was removed from a photo in Lr, it will also be removed in the PS when it is re-published 
 - if a single value metadata is removed in the PS and metadata for that photo are downloaded to Lr via 'Refresh Comments' the removal will be rejected and the photo changes its state to 'To be re-published', because the photo is no longer in sync with the PS version of the photo. This is you chance to view the logfile for the rejected change and decide whether to remove the metadata also in Lr or not.
-- if you remove/add/change a value for multiple value metadata (e.g. general tags/keywords) in the PS, the handling during "Refresh Comments" depends on the count of values in Lr and PS:
+- if you remove/add/change a value for multiple value metadata (e.g. general tags/keywords or face regions) in the PS, the handling during "Refresh Comments" depends on the count of values in Lr and PS:
 	- if there are equal or more values in the PS version of the photo, this will be accepted and synced
 	- if there are less values in the PS version of the photo, this will be rejected and the photo changes its state to 'To be re-published' (see above)
+
+# Notes on Lr keywords
+Keywords in Lr have a variety of properties:
+* Lr allows you to define keyword hierarchies such as: animal - bird - eagle
+This is a very convenient method to structure hundreds or thousands of keywords. 
+* Keywords may have synonyms
+* Keywords may or may not be 'Included on Export'
+* Keyword parents (e.g. animal and bird for the eagle) also may or may not be 'Included on Export'
+* in Export or Publish Provider dialog you may choose to 'Write keywords as Lr hierarchy'
+
+On the other hand Photo Station can only handle flat generals tags (the pendant to keywords). On upload this is what happens:
+* if a photo has a keyword, depending on the abobe listed properties the keyword, all of it synonyms and its parent keywords are uploaded as separate (flat) keywords, which will be shown as general tags in Photo Station.
+* if you have choosen to 'Write keywords as Lr hierarchy' then the respective keywords will also be written to an additional XMP Tag als complete keyword hierarchies, such as 'animal|bird|eagle'. This XMP tag is not identified by Photo Station as general. So, this setting has no meaning for upload to the Photo Station.
+
+When it comes to downloading keywords, this is what happens:
+* if you add a general tag such as "eagle" in Photo Station, the tag will be added (if not existing) to Lr as a first level keyword and applied to the photo
+* if you want to add a tag as a hierarchical keyword you can do so be adding the whole hierarchy as one keyword in the above shown format, e.g. 'animal|bird|eagle'. This tag will be added (if not existing) to Lr as a keyword hierarchy such as 'aninmal' | 'bird' | 'eagle' and the lowest keyword will be applied to the photo. The photo will then got to status 'To be re-published' and on the next upload the three keywords will be uploaded as three separate general tags to the Photo Station. Now, the photo is in sync again.
+* Removal of a synonym or parent keyword without the removal of the belonging leaf keyword in Photo Station will be rejected during download
+* Removal of a leaf keyword (and belonging synonyms and parent keywords) is allowed only if at the same time at least another keyword is added (see rules above)
+* if after applying the allowed removals and additions the resulting list of 'Keyword included on Export' is different from the current list of general tags in the Photo Station, then the photo is set to "To be re-published" since it is no longer in sync with the Photo Station version of the photo.
+
+
+
+
+
+
 	
 Well, that's basically it!
 	
