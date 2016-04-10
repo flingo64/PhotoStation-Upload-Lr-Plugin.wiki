@@ -1,3 +1,7 @@
+**This issue was fixed in v4.0. The FileStation API is no longer used.**
+
+***
+
 **Q: When I delete a photo from a published collection and I click on publish again, I get an error dialog saying "Internal error: deletePhotosFromPublishedCollection: did not call deletedCallback function". I am able to delete the photo in PhotoStation with the configured account, though.**
 
 **Logfile (loglevel=Debug):**<br>
