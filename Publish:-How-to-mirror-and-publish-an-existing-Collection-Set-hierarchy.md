@@ -18,7 +18,7 @@ A Published Collection definition consists basicly of three parts:<br>
 With PhotoStation Upload it is possible to define a mirror of a local Collection Set hierarchy. Depending on your needs and on the Collection Set structure and contents it may possible to define a mirror with just one single Published Collection or with multiple Published Collection that use identical or similar settings. All this is achieved by the use [metadata placeholders] (https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/wiki/Publish-and-Export:-How-to-use-metadata-placeholders-in-target-album-definitions). As you will see in the following examples that part 1 and 2 of the definition are easy, whereas part 3 is most of the time the hardest part. Let's start with an easy example.
 
 ## Collection Set hierarchy with multiple levels, each photo is in exactly one Collection
-#Example structure
+###Example structure
 - 'Year/Year-Event'
 
 ### Typical solution
