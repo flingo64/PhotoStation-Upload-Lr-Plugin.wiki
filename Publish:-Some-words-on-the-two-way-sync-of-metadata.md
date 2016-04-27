@@ -24,9 +24,7 @@ The goal of Photo StatLr is to support the two-way synchronization of all photo/
 - __rating__ (translated single value metadata): translated to a PS general tag '*', ..., '*****' --\> will be synced to photo and downloade to the Comments panel
 - __comments__ (multiple value metadata): downloaded only to the Comments panel of a published photo in Lr, not snced to the photo itself
 - __person tags__ (multiple value metadata): since there is no Lr API to import face regions, PS person tags are download __to the orginal photo__ (via exiftool). You will need to __reload the metadata for those photos to Lr__ afterwards manually. Be sure, that you have enabled the general Lr setting __'[x] Automatically write changes to XMP'__, otherwise you will loose your metadata modifications when reloading the metadata
-
-The following items are currently not supported:
-- geo tags
+- __GPS info__: GPS coords can be added in Photo Station via the Location Tag panel: enter a location name / address and let Google look up the coords (blue pin) or position a red pin in the map view via right-click. Photo Station will write red pin coords also to the photo itself. Red pin coords have preference over blue pin coords when downloading GPS info.
 
 Note, that you can __only download__ metadata items, that are __also configured for upload__! The reason for that will hopefully become clearer when you've read the whole story.
 
