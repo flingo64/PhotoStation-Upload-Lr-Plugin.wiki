@@ -21,7 +21,9 @@ The goal of Photo StatLr is to support the two-way synchronization of all photo/
 - __description__ (single value metadata)
 - __general tags / keywords__ (multiple value metadata)
 - __color label__ (translated single value metadata): translated to a PS general tag '+color' (e.g. '+yellow', '+red', etc.)
-- __rating__ (translated single value metadata): translated to a PS general tag '*', ..., '*****' --\> will be synced to photo and downloade to the Comments panel
+- __rating__ (native for Photo Station 6.5 and above) (single value metadata): --\> will be synced to photo and downloaded to the Comments panel 
+<br>exclusive or<br>
+- __rating tag__ (translated for Photo Station below V6.5: to a PS general tag '*', ..., '*****') (single value metadata):  --\> will be synced to photo and downloaded to the Comments panel
 - __comments__ (multiple value metadata): downloaded only to the Comments panel of a published photo in Lr, not snced to the photo itself
 - __person tags__ (multiple value metadata): since there is no Lr API to import face regions, PS person tags are download __to the orginal photo__ (via exiftool). You will need to __reload the metadata for those photos to Lr__ afterwards manually. Be sure, that you have enabled the general Lr setting __'[x] Automatically write changes to XMP'__, otherwise you will loose your metadata modifications when reloading the metadata
 - __GPS info__: GPS coords can be added in Photo Station via the Location Tag panel: enter a location name / address and let Google look up the coords (blue pin) or position a red pin in the map view via right-click. Photo Station will write red pin coords also to the photo itself. Red pin coords have preference over blue pin coords when downloading GPS info. Please note: location tags (e.g. __address, city, country__) added in Photo Station will __not be synched to Lr__. Also, when a photo/video is uploaded from Lr to Photo Station, __Lr location tags__ (city, state, country) will __not be visible__ in the Location panel in __Photo Station__. Location tags of photos in Photo Station will not be overwriten when the photo is uploaded again from Lr, but __location tags of videos in Photo Station will be overwriten__ when the video is uploaded again from Lr.
@@ -32,7 +34,7 @@ Note, that you can __only download__ metadata items, that are __also configured 
 Metadata upload will be done automatically during photo/video upload. In addition, there are 3 metadata translations that can be configured for upload for each individual Published Collection:
 - face regions (not applicable for videos)
 - color label
-- rating
+- rating (useful for Photo Station below V6.5)
 
 Every time you publish or export a photo all standard (not configurable) and configured translated metadata will be uploaded. If the photo was re-published, any previous metadata of that photo in the PS will be overwritten.
 
