@@ -24,9 +24,9 @@ The goal of Photo StatLr is to support the two-way synchronization of all photo/
 - __rating__ (native for Photo Station 6.5 and above) (single value metadata): --\> will be synced to photo and downloaded to the Comments panel 
 <br>exclusive or<br>
 - __rating tag__ (translated for Photo Station below V6.5: to a PS general tag '*', ..., '*****') (single value metadata):  --\> will be synced to photo and downloaded to the Comments panel
-- __comments__ (multiple value metadata): downloaded only to the Comments panel of a published photo in Lr, not snced to the photo itself
 - __person tags__ (multiple value metadata): since there is no Lr API to import face regions, PS person tags are download __to the orginal photo__ (via exiftool). You will need to __reload the metadata for those photos to Lr__ afterwards manually. Be sure, that you have enabled the general Lr setting __'[x] Automatically write changes to XMP'__, otherwise you will loose your metadata modifications when reloading the metadata
-- __GPS info__: GPS coords can be added in Photo Station via the Location Tag panel: enter a location name / address and let Google look up the coords (blue pin) or position a red pin in the map view via right-click. Photo Station will write red pin coords also to the photo itself. Red pin coords have preference over blue pin coords when downloading GPS info. Please note: location tags (e.g. __address, city, country__) added in Photo Station will __not be synched to Lr__. Also, when a photo/video is uploaded from Lr to Photo Station, __Lr location tags__ (city, state, country) will __not be visible__ in the Location panel in __Photo Station__. Location tags of photos in Photo Station will not be overwriten when the photo is uploaded again from Lr, but __location tags of videos in Photo Station will be overwriten__ when the video is uploaded again from Lr.
+- __GPS info__: GPS coords can be added in Photo Station via the Location Tag panel: enter a location name / address and let Google look up the coords (blue pin) or position a red pin in the map view via right-click. Photo Station will write red pin coords also to the photo itself. Red pin coords have preference over blue pin coords when downloading GPS info. Please note: location tags (e.g. __address, city, country__) added in Photo Station will __not be synched to Lr__. Also, when a photo/video is uploaded from Lr to Photo Station, __Lr location tags__ (city, state, country) will __not be visible__ in the Location panel in __Photo Station__. Location tags of photos in Photo Station will not be overwriten when the photo is uploaded again from Lr, but __location tags of videos in Photo Station will be overwriten__ when the video is uploaded again from Lr.<br><br>
+- __comments__ (multiple value metadata): downloaded only to the Comments panel of a published photo in Lr, not synced to the photo itself
 
 Note, that you can __only download__ metadata items, that are __also configured for upload__! The reason for that will hopefully become clearer when you've read the whole story.
 
@@ -38,21 +38,21 @@ Metadata upload will be done automatically during photo/video upload. In additio
 
 Every time you publish or export a photo all standard (not configurable) and configured translated metadata will be uploaded. If the photo was re-published, any previous metadata of that photo in the PS will be overwritten.
 
-# When will metadata be downloaded
+# When will metadata/comments be downloaded
 Metadata download is configurable on a per-item basis for each individual Published Collection. By default, metadata download is disabled for all collections and all metadata items.
 
 Metadata download was integrated into the Lr mechanism for getting comments and ratings. Thus, it is controlled via the "Publish" button and the "Refresh comments" button in the Comments panel on the right lower corner of Lr in the Library module. Download of metadata will take place:
 
 - For every published photo in the Published Collection each time any photo in the collection is published or re-published immediately after the publish process.
 - For every published photo in the Published Collection when the user clicks the 'Refresh Comments' button in the Comments panel.
-- After the user adds a new comment to a photo in the Comments panel.
+- After the user has added a new comment to a photo in the Comments panel and the comment was uploaded.
 
 As you can imaging, this approach can be very time-consuming for large Published Collections, so you probably won't enable the download options for those collections permanently, but perhaps only occasionally when you know that there have been changes to photo metadata in the PS.
 
 # Collision handling
 Since neither Lr nor PS track the time when a metadata item was added, modified or deleted, there is no way to synchronize those changes automatically. There are a few situations where modified metadata may be overwriten:
 - When a photo/video is re-published, it will overwrite any metadata in PS for that photo. This means, that if any metadata of a photo was modified via PS between 2 publishings of that photo, these change will be lost. 
-- as long as a photo is in state 'To re-publish' there is no download of metadata for this photo from the PS. On the one hand, this prevents the overwriting of metadata recently changed in Lr but not yet published with metadata from the PS. On the other hand, when that photo is published the next time, it will overwrite all metadata in PS that were modified in the meantime in PS
+- as long as a photo is in state 'To re-publish' there is no download of metadata (but still download of comments) for this photo from the PS. On the one hand, this prevents the overwriting of metadata recently changed in Lr but not yet published with metadata from the PS. On the other hand, when that photo is published the next time, it will overwrite all metadata in PS that were modified in the meantime in PS.
 - if a photo is published via more than one Published Collection, and you change a metadata of the photo in both places in the PS to different values, one of these change will eventually be overwritten by the other: the last "Refresh Comments" will win.
 
 Two Take-aways:
