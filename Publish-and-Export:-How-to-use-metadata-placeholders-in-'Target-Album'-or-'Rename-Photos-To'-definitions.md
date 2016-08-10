@@ -1,11 +1,11 @@
 ## General notes
-Metadata placeholders are used to define a __Metadata-based PhotoStation Album layout__, which may be completely different fromthe local folder layout within the Lightroom Library. 
-They can be used anywhere within a **Target Album** definition, which can be found in the "**Export**" dialog, the "**Published Collection**" and the "**Published Collection Set**" definition. Placeholders are evaluated during export/publish for each processed photo/video, so that the actual target album depends on the photo and may be different for each processed photo/video.<br>
+Metadata placeholders are used to define a __Metadata-based PhotoStation Album layout__ or a __Metadata-based Photo renaming schema__, which may be completely different from the local folder layout within the Lightroom Library or the photo's local filename. 
+They can be used anywhere within a **Target Album** or **Rename Photos To** definition, which can be found in the "**Export**" dialog, the "**Published Collection**" and the "**Published Collection Set**" definition. Placeholders are evaluated during export/publish for each processed photo/video, so that the actual target album and/or target filename depends on the photo's attributes and may be different for each processed photo/video.<br>
 
 Placeholders look like:<br>
 __{\<category\>:\<type\> \<options\>|\<default value\> or ?}__<br>
 Depending on the specific placeholder the \<type\> or \<options\> may be missing. The part beginning with the '|' is also optional.
-If the actual value of a placeholder cannot be determined for a photo, the following rules apply for the substitution:
+If the __actual value__ of a placeholder __cannot be determined__ for a photo, the following rules apply for the substitution:
 - if the placeholder defines __no default value ({...})__, placeholder is substituted by "" (empty string)
 - if the placeholder defines a __Default Value ({...|Default Value})__, placeholder is substituted by the default value
 - if the placeholder defines a metadata that is __Required ('{...|?}__, placeholder is substituted by '?' and uploading is prevented
@@ -25,15 +25,20 @@ For a detailed description of the special formating strings, please refer to the
 __[Lightroom SDK 6](http://www.adobe.com/devnet/photoshoplightroom/sdk/eula_lr6.html): LrDate.timeToUserFormat()__ ((c) by Adobe Systems Incorporated).<br>
 	
 * __{LrFM:\<key\>}__: Lightroom Formatted Metadata<br> 
-where __\<key\>__ is any of the following strings:<br>
+  __{LrFM:\<key\> \<extract pattern\>}__: Lightroom Formatted Metadata extract<br> 
+where __\<key\>__ is a valid Lightroom metadata<br>
+and __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br>
+__\<key\>__ may be any of the following strings:<br>
 __keywordTags, keywordTagsForExport, fileName, copyName, folderName, fileSize, fileType, rating, label, title, caption, dimensions, croppedDimensions, exposure, shutterSpeed, aperture, brightnessValue, exposureBias, flash, exposureProgram, meteringMode, isoSpeedRating, focalLength, focalLength35mm, lens, subjectDistance, dateTimeOriginal, dateTimeDigitized, dateTime, cameraMake, cameraModel, cameraSerialNumber, artist, software, gps, gpsAltitude, creator, creatorJobTitle, creatorAddress, creatorCity, creatorStateProvince, creatorPostalCode, creatorCountry, creatorPhone, creatorEmail, creatorUrl, headline, iptcSubjectCode, descriptionWriter, iptcCategory, iptcOtherCategories, dateCreated, intellectualGenre, scene, location, city, stateProvince, country, isoCountryCode, jobIdentifier, instructions, provider, source, copyright, copyrightState, rightsUsageTerms, copyrightInfoUrl, personShown, nameOfOrgShown, codeOfOrgShown, event, additionalModelInfo, modelAge, minorModelAge, modelReleaseStatus, modelReleaseID, com.adobe.imageSupplierImageId, maxAvailWidth, maxAvailHeight, sourceType, propertyReleaseID, propertyReleaseStatus, digImageGUID, plusVersion__<br><br>
-This placeholder will be substituted by the specified metadata of the processed photo/video.<br><br>
+This placeholder will be substituted by the specified metadata of the processed photo/video. If an extract pattern is given, then the metadata will be matched against the pattern and the respective matched pattern or capture (if given) will be extracted<br>
 For a detailed description of the meaning of the keys, please refer to the documentation of the<br>
 __[Lightroom SDK 6](http://www.adobe.com/devnet/photoshoplightroom/sdk/eula_lr6.html): LrPhoto - photo:getFormattedMetadata()__ ((c) by Adobe Systems Incorporated).<br>
+For a detailed description of the Lua regular expression syntax, please refer to:<br>
+__[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
 
 * __{LrCC:path|name}__: Lightroom Contained Collection<br> 
 __{LrCC:path|name \<match\>}__<br>
-where __\<match\>__ is a ([Lua regular expression](http://www.lua.org/manual/5.2/manual.html#pdf-string.match)) pattern used as filter. Typical patterns are:<br>
+where __\<match\>__ is a ([Lua regular expression](http://www.lua.org/manual/5.2/manual.html#6.4.1)) pattern used as filter. Typical patterns are:<br>
     - string	- to match the string anywhere in the selected metadata
     - ^string	- to match the string at the beginning of the selected metadata 
     - string$	- to match the string at the end of the selected metadata
@@ -45,21 +50,23 @@ Note: Collection and Collection Set names may include characters that are illega
        __\ / : ? * " < > |__
 
 ##Examples
-* Target Album:__{Date %Y}/{Date %m}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
-* Target Album:__{Date %Y/%m}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
-* Target Album:__{Date %y-%b}/{Date %d}__<br>Photo: captured 2015/07/06<br>--\> Upload to Album: '__15-Jul/06__'<br>
-* Target Album:__{LrFM:cameraModel}/{isoSpeedRating}__<br>Photo: camera=Canon EOS 6D, ISO: 125<br>--\> Upload to Album: '__Canon EOS 6D/ISO 125__'<br>
-* Target Album:__{LrCC:name 2015$}__<br>Photo: member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
-* Target Album:__{LrCC:path ^ByYear}__<br>Photo: member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'ByYear/2015/Xmas'<br>
-* Target Album:__{LrCC:path ^Top}__<br>Photo: member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
-* Target Album:__{LrCC:path 2015}__<br>Photo: member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: __undeterministic__ either 'ByYear/2015/Xmas' or 'TopRated/2015' <br>
+* Target Album: __{Date %Y}/{Date %m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
+* Target Album: __{Date %Y/%m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
+* Target Album: __{Date %y-%b}/{Date %d}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__15-Jul/06__'<br>
+* Target Album: __{LrFM:cameraModel}/{isoSpeedRating}__<br>If photo: camera=Canon EOS 6D, ISO: 125<br>--\> Upload to Album: '__Canon EOS 6D/ISO 125__'<br>
+* Target Album: __{LrCC:name 2015$}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
+* Target Album: __{LrCC:path ^ByYear}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'ByYear/2015/Xmas'<br>
+* Target Album: __{LrCC:path ^Top}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
+* Target Album: __{LrCC:path 2015}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: __undeterministic__ either 'ByYear/2015/Xmas' or 'TopRated/2015' <br>
+* Rename Photos To: __{LrFM:fileName (.\*).%w\*}-{LrFM:folderName}__<br>If original photo path is: c:\users\martin\pictures\2015\12\Xmas\BlackWhite\img0815.jpg <br>--\> Renamed Photo: 'img0815-BlackWhite.jpg'<br>
+* Rename Photos To: __{Date %Y%m%d-%H%M}-{LrFM:cameraModel}-{LrFM:fileName .\-(%d\*).%w\*}__<br>If  photo was captured 2015/07/06 17:15:00, camera: Canon EOS 6D, orignal filename: img0815.jpg<br>--\> Renamed Photo: '20150706-1715-Canon EOS 6D-0815.jpg'<br>
 
 ##How to test
 Metadata placeholders are geek stuff and sometimes it is not obvious how they work. The easiest way to test them is to 
 - create a Published Collection or Published Smart Collection
-- define the Target album based on metadata placeholders
+- define the 'Target Album' or 'Rename Photo To' definition based on metadata placeholders
 - set Publish Mode to "Ask me later" or "Check Existing"
 - put some representative photos into the collection
 - publish the photos via Publish Mode "Check Existing"
-- consult the logfile to see where the photos would go
+- consult the logfile to see where the photos would go and/or how it would be renamed
 
