@@ -23,7 +23,15 @@ __%B, %b, %m, %d, %e, %j, %y, %Y, %H, %1H, %I, %1I, %M, %S, %p, %P, %%__<br><br>
 This placeholder will be substituted by the specified date elements of the capture date (DateTimeOriginal) of the processed photo/video.<br>
 For a detailed description of the special formating strings, please refer to the documentation of the<br>
 __[Lightroom SDK 6](http://www.adobe.com/devnet/photoshoplightroom/sdk/eula_lr6.html): LrDate.timeToUserFormat()__ ((c) by Adobe Systems Incorporated).<br>
-	
+
+* __{Path:\<level\>}__<br>
+ __{Path:\<level\> \<extract pattern\>}__<br>
+where __\<level\>__ is a number <br>
+and __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br><br>
+This placeholder is substituted by the (extract of the) \<level\>st directory name of the photo's pathname.<br>
+For a detailed description of the Lua regular expression syntax, please refer to:<br>
+__[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
+
 * __{LrFM:\<key\>}__: Lightroom Formatted Metadata<br> 
   __{LrFM:\<key\> \<extract pattern\>}__: Lightroom Formatted Metadata extract<br> 
 where __\<key\>__ is a valid Lightroom metadata<br>
@@ -53,6 +61,8 @@ Note: Collection and Collection Set names may include characters that are illega
 * Target Album: __{Date %Y}/{Date %m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
 * Target Album: __{Date %Y/%m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
 * Target Album: __{Date %y-%b}/{Date %d}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__15-Jul/06__'<br>
+* Target Album: __{Path:5}-{Path:6}-{Path:7}__<br>
+ If original photo is 'c:\users\martin\pictures\2016\01\vacation\img123.jpg'<br>--> Upload to Album: '2016-01-vacation'	
 * Target Album: __{LrFM:cameraModel}/{isoSpeedRating}__<br>If photo: camera=Canon EOS 6D, ISO: 125<br>--\> Upload to Album: '__Canon EOS 6D/ISO 125__'<br>
 * Target Album: __{LrCC:name 2015$}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
 * Target Album: __{LrCC:path ^ByYear}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'ByYear/2015/Xmas'<br>
