@@ -11,7 +11,7 @@ English is the native plugin language. So, if you would remove all translation f
 ## What has to be done to add a translation
 The plugin comes with translation files for (hopefully) all Lr-supported languages. All not yet translated language files will yield the native English version. As soon as you start translating text string within the file, the UI of Photo StatLr version will get (after restarting Lr) localized more and more. Translating is done as follows:
 - each line in a translation file looks like "$$$\<string_path\>=\<translated string\>", where string_path is the unique identifier of the string. The string path should give a rough idea, where you will find the string in the UI
-- search for lines that include the string "__/PleaseTranslate__" as a suffix in the string_path, e.g.:<br>
+- open the file in an UTF8 capable editor and search for lines that include the string "__/PleaseTranslate__" as a suffix in the string_path, e.g.:<br>
 	"$$$/PSUpload/ExportDialog/FlatCopyTT/PleaseTranslate=All photos/videos will be copied to the Target Album"
 - translate the string right to the equal sign:
    - please make sure your text is not significantly longer than the English version, because otherwise Lr dialogs may be disrupted at the right side!
