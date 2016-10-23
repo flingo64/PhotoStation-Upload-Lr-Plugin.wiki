@@ -23,7 +23,7 @@ The plugin comes with translation files for (hopefully) all Lr-supported languag
 - that's it!
 
 ## Do I need to translate all lines in the translation file?
-You can translate as much as you like and able to. Anything which is not translated will be shown in English, that simple!
+You can translate as much as you like and you are able to. Any text that is not translated will be shown in English, that simple!
 
 ## How may I contribute my translation file?
 You may incorporated your translation via GitHub mechanisms (pull, commit, push) and I will merge it.<br>
