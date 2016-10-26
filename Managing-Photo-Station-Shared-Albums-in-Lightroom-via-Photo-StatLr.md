@@ -7,7 +7,7 @@ As stated above, photos in Shared Albums are bound to physical photos in normal 
 
 ## OK, so how is it done?
 Shared Albums are modeled as Lr keywords. So, it is easily possible to add a photo to more than one Shared Album by simply assigning all corresponding Shared Album keywords to the photo.
-Photo StatLr looks for Shared Albumm keywords at a specific place in your keyword hierarchy:<br>
+Photo StatLr looks for Shared Album keywords at a specific place in your keyword hierarchy:<br>
 * Photo StatLr<br>
     * Shared Albums<br>
 	    * \<_Publish Service Name_\><br>
