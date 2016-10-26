@@ -6,7 +6,7 @@ No, there is no new type of Photo StatLr Published Collection.
 As stated above, photos in Shared Albums are bound to physical photos in normal Albums. Thus, you would need to define two Published Collections: one for the normal photo upload and a second one for the linked/shared photos of a particular Shared Album. Besides the issue of keeping both collections in sync regarding the included photos you would also have to always publish the two collections together in the right order.
 
 ## OK, so how is it done?
-Shared Albums are modeled as Lr keywords. So, it is easily possible to add a photo to more than one Shared Album by simply assigning all corresponing Shared Album keywords to the photo.
+Shared Albums are modeled as Lr keywords. So, it is easily possible to add a photo to more than one Shared Album by simply assigning all corresponding Shared Album keywords to the photo.
 Photo StatLr looks for Shared Albumm keywords at a specific place in your keyword hierarchy:<br>
 * Photo StatLr<br>
     * Shared Albums<br>
