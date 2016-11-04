@@ -33,7 +33,7 @@ Yes. By default all Shared Albums will be made public, i.e. have a share link, t
 ## May I define a password for the share link of a public Shared Album?
 Yes. Photo Station 6.6 and above supports advanced Shared Albums including features such as comments, color labels, highlight area tool and password for public Shared Album and so does Photo StatLr. Be sure to configure the right Photo Station version in the Publish Service settings and add the password as keword synonym "private:\<AlbumPasswordHere\>'. 
 
-## Is there a way to find the link to a Shared Album?
+## Is there a way to find the URL of a public Shared Album?
 After you have published photos to a Shared Album you will find the private link and the share link (if public) in the corresponding Shared Album keyword as synonyms.
 
 ## Is it possible to feed one Shared Album from multiple Published Collections?
