@@ -31,7 +31,7 @@ It's advisable to set "Include on Export" for the Shared Album keywords, because
 Yes. By default all Shared Albums will be made public, i.e. have a share link, that's accessible without Login. If you don't want the Shared Album to be public, simply add the synonym "private" to it and Photo StatLr will make the Shared Album private, i.e. only you will see the Shared Album when you are logged in to the Photo Station (not even other logged-in users).
 
 ## May I define a password for the share link of a public Shared Album?
-Yes. Photo Station 6.6 and above supports advanced Shared Albums including features such as comments, color labels, highlight area tool and password for public Shared Album and so does Photo StatLr. Be sure to configure the right Photo Station version in the Publish Service settings and add the password as keword synonym "private:\<AlbumPasswordHere\>'. 
+Yes. Photo Station 6.6 and above supports advanced Shared Albums including features such as comments, color labels, highlight area tool and password for public Shared Album and so does Photo StatLr. Be sure to configure the right Photo Station version in the Publish Service settings and add the password as keword synonym "password:\<AlbumPasswordHere\>'. 
 
 ## Is there a way to find the URL of a public Shared Album?
 After you have published photos to a Shared Album you will find the private link and the share link (if public) in the corresponding Shared Album keyword as synonyms.
