@@ -34,13 +34,25 @@ __[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
 
 * __{LrFM:\<key\>}__: Lightroom Formatted Metadata<br> 
   __{LrFM:\<key\> \<extract pattern\>}__: Lightroom Formatted Metadata extract<br> 
-where __\<key\>__ is a valid Lightroom metadata<br>
+where __\<key\>__ is a valid Lightroom formatted metadata key<br>
 and __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br>
 __\<key\>__ may be any of the following strings:<br>
 __keywordTags, keywordTagsForExport, fileName, copyName, folderName, fileSize, fileType, rating, label, title, caption, dimensions, croppedDimensions, exposure, shutterSpeed, aperture, brightnessValue, exposureBias, flash, exposureProgram, meteringMode, isoSpeedRating, focalLength, focalLength35mm, lens, subjectDistance, dateTimeOriginal, dateTimeDigitized, dateTime, cameraMake, cameraModel, cameraSerialNumber, artist, software, gps, gpsAltitude, creator, creatorJobTitle, creatorAddress, creatorCity, creatorStateProvince, creatorPostalCode, creatorCountry, creatorPhone, creatorEmail, creatorUrl, headline, iptcSubjectCode, descriptionWriter, iptcCategory, iptcOtherCategories, dateCreated, intellectualGenre, scene, location, city, stateProvince, country, isoCountryCode, jobIdentifier, instructions, provider, source, copyright, copyrightState, rightsUsageTerms, copyrightInfoUrl, personShown, nameOfOrgShown, codeOfOrgShown, event, additionalModelInfo, modelAge, minorModelAge, modelReleaseStatus, modelReleaseID, com.adobe.imageSupplierImageId, maxAvailWidth, maxAvailHeight, sourceType, propertyReleaseID, propertyReleaseStatus, digImageGUID, plusVersion__<br><br>
-This placeholder will be substituted by the specified metadata of the processed photo/video. If an extract pattern is given, then the metadata will be matched against the pattern and the respective matched pattern or capture (if given) will be extracted<br>
+This placeholder will be substituted by the specified formatted metadata of the processed photo/video. If an extract pattern is given, then the metadata will be matched against the pattern and the respective matched pattern or capture (if given) will be extracted<br>
 For a detailed description of the meaning of the keys, please refer to the documentation of the<br>
 __[Lightroom SDK 6](http://www.adobe.com/devnet/photoshoplightroom/sdk/eula_lr6.html): LrPhoto - photo:getFormattedMetadata()__ ((c) by Adobe Systems Incorporated).<br>
+For a detailed description of the Lua regular expression syntax, please refer to:<br>
+__[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
+
+* __{LrRM:\<key\>}__: Lightroom Raw Metadata<br> 
+  __{LrRM:\<key\> \<extract pattern\>}__: Lightroom Raw Metadata extract<br> 
+where __\<key\>__ is a valid Lightroom raw metadata key<br>
+and __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br>
+__\<key\>__ may be any of the following strings:<br>
+__fileSize, rating, shutterSpeed, aperture, exposureBias, flash, isoSpeedRating, focalLength, focalLength35mm, dateTimeOriginal, dateTimeDigitized, dateTime, gpsAltitude, countVirtualCopies, isVirtualCopy, countStackInFolderMembers, isInStackInFolder, stackInFolderIsCollapsed, stackPositionInFolder, colorNameForLabel, fileFormat, width, height, aspectRatio, isCropped, dateTimeOriginalISO8601, dateTimeDigitizedISO8601, dateTimeISO8601, lastEditTime, editCount, copyrightState, uuid, path, isVideo, durationInSeconds, pickStatus, trimmedDurationInSeconds, locationIsPrivate, gpsImgDirection__<br><br>
+This placeholder will be substituted by the specified raw metadata of the processed photo/video. If an extract pattern is given, then the metadata will be matched against the pattern and the respective matched pattern or capture (if given) will be extracted<br>
+For a detailed description of the meaning of the keys, please refer to the documentation of the<br>
+__[Lightroom SDK 6](http://www.adobe.com/devnet/photoshoplightroom/sdk/eula_lr6.html): LrPhoto - photo:getRawMetadata()__ ((c) by Adobe Systems Incorporated).<br>
 For a detailed description of the Lua regular expression syntax, please refer to:<br>
 __[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
 
@@ -68,8 +80,10 @@ Note: Collection and Collection Set names may include characters that are illega
 * Target Album: __{LrCC:path ^ByYear}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'ByYear/2015/Xmas'<br>
 * Target Album: __{LrCC:path ^Top}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
 * Target Album: __{LrCC:path 2015}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: __undeterministic__ either 'ByYear/2015/Xmas' or 'TopRated/2015' <br>
-* Rename Photos To: __{LrFM:fileName (.\*).%w\*}-{LrFM:folderName}__<br>If original photo path is: c:\users\martin\pictures\2015\12\Xmas\BlackWhite\img0815.jpg <br>--\> Renamed Photo: 'img0815-BlackWhite.jpg'<br>
-* Rename Photos To: __{Date %Y%m%d-%H%M}-{LrFM:cameraModel}-{LrFM:fileName .\-(%d\*).%w\*}__<br>If  photo was captured 2015/07/06 17:15:00, camera: Canon EOS 6D, orignal filename: img0815.jpg<br>--\> Renamed Photo: '20150706-1715-Canon EOS 6D-0815.jpg'<br>
+* Rename To: __{LrFM:fileName (.+)%.%w+}-{LrFM:folderName}__<br>If original photo path is: c:\users\martin\pictures\2015\12\Xmas\BlackWhite\img0815.jpg <br>--\> Renamed Photo: 'img0815-BlackWhite.jpg'<br>
+* Rename To: __{Date %Y%m%d-%H%M}-{LrFM:cameraModel}-{LrFM:fileName .+\-(%d\*)%.%w+}__<br>If  photo was captured 2015/07/06 17:15:00, camera: Canon EOS 6D, orignal filename: img0815.jpg<br>--\> Renamed Photo: '20150706-1715-Canon EOS 6D-0815.jpg'<br>
+* Rename To: __{LrFM:fileName (.+)%.%w+}-{LrRM:uuid}__<br>This will append the Lr unique identifier of the photo to the filename. E.g. if filename is 'img_001.jpg' and photo uuid is '5384E52C-F5CB-40C4-8EBA-171F66990210'<br>--\> Renamed Photo: 'img_001-5384E52C-F5CB-40C4-8EBA-171F66990210.jpg'<br>
+* Rename To: __{LrFM:fileName (.+)%.%w+}{LrRM:stackPositionInFolder ^1([^%d]*)$|?}__<br>This will prevent any photo burried in a stack from being uploaded (photo stays in state 'New photo to Publish'). <br>
 
 ##How to test
 Metadata placeholders are geek stuff and sometimes it is not obvious how they work. The easiest way to test them is to 
