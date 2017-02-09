@@ -60,11 +60,11 @@ __[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
 __{LrCC:path|name \<extract pattern\>}__<br>
 where __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br>
 This placeholder may be used to mirror an existing Standard Collection Set hierarchy to the PhotoStation<br>
-The placeholder will be substituted by the name or the hierarchy path of the first Standard Collection that contains the processed photo and matches the optional extract pattern. The hierarchy path is built by concatenating the names of all parent Collection Sets and Collection itself seperated by '/' (just like a Linux pathname without leading and trailing '/'). If the extract pattern contains a capture, then only the captures string will be extracted.<br>
+The placeholder will be substituted by the name or the hierarchy path of the first Standard Collection that contains the processed photo and matches the optional extract pattern. The hierarchy path is built by concatenating the names of all parent Collection Sets and Collection itself seperated by '/' (just like a Linux pathname without leading and trailing '/'). If the extract pattern contains a capture, then only the captured string will be extracted.<br>
 Make sure, that all photos in your (Smart) Published Collection using this placeholder are either member of exactly one Standard Collection or that your match pattern will identify exactly one containing collection for each photo. Otherwise the result of the substitution will be un-deterministic.<br><br>
-Note: Collection and Collection Set names may include characters that are illegal within a pathname. Therefore, all __illegal characters will be substituted by their hexadecimal ascii value__ as string '0xnn'. Illegal characters are:<br>
-       __\ / : ? * " < > |__
-
+__Note__: Collection and Collection Set names may include characters that are illegal within a pathname. Therefore, all __illegal characters will be substituted by their hexadecimal ascii value__ as string '0xnn'. Illegal characters are:<br>
+       __\ / : ? * " < > |__<br>
+__Second note__: Photo StatLr will not be notofied by Lightroom if a photo was moved from one collection to another or was removed from a collection. This means, you'll have to take care by yourself to re-publish photos that were moved to or removed from a collection after initial publishing.<br>
 ##Examples
 * Target Album: __{Date %Y}/{Date %m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
 * Target Album: __{Date %Y/%m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
