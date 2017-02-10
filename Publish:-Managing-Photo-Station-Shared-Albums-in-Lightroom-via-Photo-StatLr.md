@@ -24,9 +24,6 @@ Unfortunately, it is not possible to automatically rename or remove Shared Album
 ## Do I need to upload all photos again to add them to a Shared Album?
 Photos that you want to put into a Shared Album or remove from a Shared Album, need to be published or re-published via Photo StatLr. You may use Publish mode "Upload" or "CheckExisting" to update Shared Albums. So, if your photos are already uploaded, and you only want to add them to or remove them from a Shared Album, the fastest way is to use Publish mode "CheckExisting".
 
-## Which attributes should the Shared Album keywords have?
-It's advisable to set "Include on Export" for the Shared Album keywords, because Lr will then set photos to "Modified to Re-publish" when the Shared Album keyword is added to or remove from a photo.
-
 ## May I define whether the Shared Album is private or public?
 Yes. By default all Shared Albums will be made public, i.e. have a share link, that's accessible without Login. If you don't want the Shared Album to be public, simply add the synonym "private" to it and Photo StatLr will make the Shared Album private, i.e. only you will see the Shared Album when you are logged in to the Photo Station (not even other logged-in users).
 
@@ -35,6 +32,9 @@ Yes. Photo Station 6.6 and above supports advanced Shared Albums including featu
 
 ## Is there a way to find the URL of a public Shared Album?
 After you have published photos to a Shared Album you will find the private link and the share link (if public) in the corresponding Shared Album keyword as synonyms.
+
+## Which attributes should the Shared Album keywords have?
+It's advisable to set "Include on Export" for the Shared Album keywords, because Lr will then set photos to "Modified to Re-publish" when the Shared Album keyword is added to or remove from a photo. It's typicalley not a good idea to set "Export Synonyms", because this will reveal all those mostly private information stored in the synonyms as stated above. Checking "Export Containing Keywords" will also export the parent and ancestor keywords, i.e. the Publish Service name and "Photo StatLr" as root keywords, which may or may nort be helpful.
 
 ## Is it possible to feed one Shared Album from multiple Published Collections?
 Yes. Shared Albums are defined at the Publish Service level. Any Published Collection within the Publish Service may contribute photos to all the Shared Albums of that Publish Service. But keep in mind: if you have a photo in more than one Published Collection of the same Publish Service, all of its uploaded versions will be linked to the Shared Album.
