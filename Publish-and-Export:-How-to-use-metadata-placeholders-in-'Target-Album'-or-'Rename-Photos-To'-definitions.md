@@ -65,6 +65,8 @@ Make sure, that all photos in your (Smart) Published Collection using this place
 __Note__: Collection and Collection Set names may include characters that are illegal within a pathname. Therefore, all __illegal characters will be substituted by their hexadecimal ascii value__ as string '0xnn'. Illegal characters are:<br>
        __\ / : ? * " < > |__<br>
 __Second note__: Photo StatLr will not be notofied by Lightroom if a photo was moved from one collection to another or was removed from a collection. This means, you'll have to take care by yourself to re-publish photos that were moved to or removed from a collection after initial publishing.<br>
+__Third note__: This placeholder only works for __Standard Collections, not for Smart Collections__.<br>
+
 ##Examples
 * Target Album: __{Date %Y}/{Date %m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
 * Target Album: __{Date %Y/%m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
