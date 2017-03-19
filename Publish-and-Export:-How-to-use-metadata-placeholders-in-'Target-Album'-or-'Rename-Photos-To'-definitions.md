@@ -79,7 +79,7 @@ __Third note__: This placeholder only works for __Standard Collections, not for 
 * Target Album: __{LrCC:path 2015}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: __undeterministic__ either 'ByYear/2015/Xmas' or 'TopRated/2015' <br>
 * Target Album: __{LrCC:path ^ByYear/(.+/.+)}__<br>If photo is member of collections: 'ByYear/2015/12'<br>--\> Upload to Album: '2015/12'<br>
 * Rename To: __{LrFM:fileName (.+)%.%w+}-{LrFM:folderName}__<br>If original photo path is: c:\users\martin\pictures\2015\12\Xmas\BlackWhite\img0815.jpg <br>--\> Renamed Photo: 'img0815-BlackWhite.jpg'<br>
-* Rename To: __{Date %Y%m%d-%H%M}-{LrFM:cameraModel}-{LrFM:fileName .+\-(%d\*)%.%w+}__<br>If  photo was captured 2015/07/06 17:15:00, camera: Canon EOS 6D, orignal filename: img0815.jpg<br>--\> Renamed Photo: '20150706-1715-Canon EOS 6D-0815.jpg'<br>
+* Rename To: __{Date %Y%m%d-%H%M}-{LrFM:cameraModel}-{LrFM:fileName .*[^%d](%d+)%.%w+}__<br>If  photo was captured 2015/07/06 17:15:00, camera: Canon EOS 6D, orignal filename: img0815.jpg<br>--\> Renamed Photo: '20150706-1715-Canon EOS 6D-0815.jpg'<br>
 * Rename To: __{LrFM:fileName (.+)%.%w+}-{LrRM:uuid}__<br>This will append the Lr unique identifier of the photo to the filename. E.g. if filename is 'img_001.jpg' and photo uuid is '5384E52C-F5CB-40C4-8EBA-171F66990210'<br>--\> Renamed Photo: 'img_001-5384E52C-F5CB-40C4-8EBA-171F66990210.jpg'<br>
 * Rename To: __{LrFM:fileName (.+)%.%w+}{LrRM:stackPositionInFolder ^1([^%d]*)$|?}__<br>This will prevent any photo burried in a stack from being uploaded (photo stays in state 'New photo to Publish'). <br>
 
