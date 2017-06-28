@@ -67,7 +67,7 @@ __Note__: Collection and Collection Set names may include characters that are il
 __Second note__: Photo StatLr will not be notofied by Lightroom if a photo was moved from one collection to another or was removed from a collection. This means, you'll have to take care by yourself to re-publish photos that were moved to or removed from a collection after initial publishing.<br>
 __Third note__: This placeholder only works for __Standard Collections, not for Smart Collections__.<br>
 
-##Examples
+## Examples
 * Target Album: __{Date %Y}/{Date %m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
 * Target Album: __{Date %Y/%m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__' <br>
 * Target Album: __{Date %y-%b}/{Date %d}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__15-Jul/06__'<br>
@@ -83,7 +83,7 @@ __Third note__: This placeholder only works for __Standard Collections, not for 
 * Rename To: __{LrFM:fileName (.+)%.%w+}-{LrRM:uuid}__<br>This will append the Lr unique identifier of the photo to the filename. E.g. if filename is 'img_001.jpg' and photo uuid is '5384E52C-F5CB-40C4-8EBA-171F66990210'<br>--\> Renamed Photo: 'img_001-5384E52C-F5CB-40C4-8EBA-171F66990210.jpg'<br>
 * Rename To: __{LrFM:fileName (.+)%.%w+}{LrRM:stackPositionInFolder ^1([^%d]*)$|?}__<br>This will prevent any photo burried in a stack from being uploaded (photo stays in state 'New photo to Publish'). <br>
 
-##How to test
+## How to test
 Metadata placeholders are geek stuff and sometimes it is not obvious how they work. The easiest way to test them is to 
 - create a Published Collection or Published Smart Collection
 - define the 'Target Album' or 'Rename Photo To' definition based on metadata placeholders
