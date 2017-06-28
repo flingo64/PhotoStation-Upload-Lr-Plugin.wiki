@@ -17,7 +17,7 @@ __Important notes__:
 - the Photo StatLr Publish Service (as any other Publish Service) is not notified by Lr about modified names or a modified structure of your Collection Set hierarchy. Thus, if you __change the name of a Collection or Collection Set__ to be mirrored, you will have to __re-publish__ all affected photos __manually__ to reflect to new names/structure.
 
 ## Collection Set hierarchy with multiple levels, each photo is in exactly one Collection
-###Example structure
+### Example structure
 - 'Year/Year-Event'
 
 ### Typical solution
