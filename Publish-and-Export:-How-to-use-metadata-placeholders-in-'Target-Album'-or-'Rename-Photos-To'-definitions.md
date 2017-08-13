@@ -64,6 +64,8 @@ The placeholder will be substituted by the name or the hierarchy path of the fir
 Make sure, that all photos in your (Smart) Published Collection using this placeholder are either member of exactly one Standard Collection or that your match pattern will identify exactly one containing collection for each photo. Otherwise the result of the substitution will be un-deterministic.<br><br>
 __Note__: Collection and Collection Set names may include characters that are illegal within a pathname. Therefore, all __illegal characters will be substituted by their hexadecimal ascii value__ as string '0xnn'. Illegal characters are:<br>
        __\ / : ? * " < > |__<br>
+Due to a bug (as of Aug. 2017) in the Photo Station Upload API (error when uploading a photo a second time) the following characters should also be avoided:<br>
+      __[ ]__<br>
 __Second note__: Photo StatLr will not be notified by Lightroom if a photo was moved from one collection to another or was removed from a collection. This means, you'll have to take care by yourself to re-publish photos that were moved to or removed from a collection after initial publishing.<br>
 __Third note__: This placeholder only works for __Standard Collections, not for Smart Collections__.<br>
 
