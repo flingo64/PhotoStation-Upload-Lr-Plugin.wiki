@@ -60,7 +60,7 @@ __[Lua pattern](http://www.lua.org/manual/5.2/manual.html#6.4.1)__ .<br>
 __{LrCC:path|name \<extract pattern\>}__<br>
 where __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br>
 This placeholder may be used to mirror an existing Standard Collection Set hierarchy to the PhotoStation<br>
-The placeholder will be substituted by the name or the hierarchy path of the first Standard Collection that contains the processed photo and matches the optional extract pattern. The hierarchy path is built by concatenating the names of all parent Collection Sets and Collection itself seperated by '/' (just like a Linux pathname without leading and trailing '/'). If the extract pattern contains a capture, then only the captured string will be extracted.<br>
+The placeholder will be substituted by the name or the hierarchy path of the first Standard Collection that contains the processed photo and matches the optional extract pattern. The hierarchy path is built by concatenating the names of all parent Collection Sets and Collection itself seperated by '/' (just like a Linux pathname without leading and trailing '/'). If an extract pattern is given, then the metadata will be matched against the pattern and the respective matched pattern or capture (if given) will be extracted.<br>
 Make sure, that all photos in your (Smart) Published Collection using this placeholder are either member of exactly one Standard Collection or that your match pattern will identify exactly one containing collection for each photo. Otherwise the result of the substitution will be un-deterministic.<br><br>
 __Note__: Collection and Collection Set names may include characters that are illegal within a pathname. Therefore, all __illegal characters will be substituted by their hexadecimal ascii value__ as string '0xnn'. Illegal characters are:<br>
        __\ / : ? * " < > |__<br>
@@ -68,6 +68,16 @@ Due to a bug (as of Aug. 2017) in the Photo Station Upload API (error when uploa
       __[ ]__<br>
 __Second note__: Photo StatLr will not be notified by Lightroom if a photo was moved from one collection to another or was removed from a collection. This means, you'll have to take care by yourself to re-publish photos that were moved to or removed from a collection after initial publishing.<br>
 __Third note__: This placeholder only works for __Standard Collections, not for Smart Collections__.<br>
+
+* __{LrPC:path|name}__: Lightroom Published Collection<br> 
+__{LrPC:path|name \<extract pattern\>}__<br>
+where __\<extract pattern\>__ is a Lua regular expression with zero or one capture.<br>
+This placeholder may be used to mirror an existing Published Collection Set hierarchy to the PhotoStation<br>
+The placeholder will be substituted by the name or the hierarchy path of the Published Collection of the processed photo. The hierarchy path is built by concatenating the names of all parent Published Collection Sets and Published Collection itself seperated by '/' (just like a Linux pathname without leading and trailing '/'). If an extract pattern is given, then the metadata will be matched against the pattern and the respective matched pattern or capture (if given) will be extracted.<br>
+__Note__: Collection and Collection Set names may include characters that are illegal within a pathname. Therefore, all __illegal characters will be substituted by their hexadecimal ascii value__ as string '0xnn'. Illegal characters are:<br>
+       __\ / : ? * " < > |__<br>
+Due to a bug (as of Aug. 2017) in the Photo Station Upload API (error when uploading a photo a second time) the following characters should also be avoided:<br>
+      __[ ]__<br>
 
 ## Examples
 * Target Album: __{Date %Y}/{Date %m}__<br>If photo was captured 2015/07/06<br>--\> Upload to Album: '__2015/07__'<br>
@@ -80,6 +90,7 @@ __Third note__: This placeholder only works for __Standard Collections, not for 
 * Target Album: __{LrCC:path ^Top}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: 'TopRated/2015'<br>
 * Target Album: __{LrCC:path 2015}__<br>If photo is member of collections: 'ByYear/2015/Xmas' and 'TopRated/2015'<br>--\> Upload to Album: __undeterministic__ either 'ByYear/2015/Xmas' or 'TopRated/2015' <br>
 * Target Album: __{LrCC:path ^ByYear/(.+/.+)}__<br>If photo is member of collections: 'ByYear/2015/12'<br>--\> Upload to Album: '2015/12'<br>
+* Target Album: __{LrPC:path}__<br>If photo is member of published collections: 'ByYear/2015'<br>--\> Upload to Album: 'ByYear/2015'<br>
 * Rename To: __{LrFM:fileName (.+)%.%w+}-{LrFM:folderName}__<br>If original photo path is: c:\users\martin\pictures\2015\12\Xmas\BlackWhite\img0815.jpg <br>--\> Renamed Photo: 'img0815-BlackWhite.jpg'<br>
 * Rename To: __{Date %Y%m%d-%H%M}-{LrFM:cameraModel}-{LrFM:fileName .*\[^%d\](%d+)%.%w+}__<br>If  photo was captured 2015/07/06 17:15:00, camera: Canon EOS 6D, orignal filename: img0815.jpg<br>--\> Renamed Photo: '20150706-1715-Canon EOS 6D-0815.jpg'<br>
 * Rename To: __{LrFM:fileName (.+)%.%w+}-{LrRM:uuid}__<br>This will append the Lr unique identifier of the photo to the filename. E.g. if filename is 'img_001.jpg' and photo uuid is '5384E52C-F5CB-40C4-8EBA-171F66990210'<br>--\> Renamed Photo: 'img_001-5384E52C-F5CB-40C4-8EBA-171F66990210.jpg'<br>
