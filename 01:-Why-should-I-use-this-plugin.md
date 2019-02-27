@@ -10,6 +10,9 @@ Besides that the plugin offers some real nice features, such as:
 - configurable sharpening of the thumbs
 - configurable additional video resolution depending on the original video resolution
 - support for video hard-rotation
+- configurable video conversion settings
+- photo upload as flat copy or mirroring of the source folder structure
+- dynamic definition of target Album and renaming of photos based on photo metadata
 
 A second focus of Photo StatLr is to preserve or translate as much metadata as possible when photos or videos are uploaded to the Photo Station:
 - the capture date of videos
@@ -19,10 +22,13 @@ A second focus of Photo StatLr is to preserve or translate as much metadata as p
 - keywords / keyword hierarchies (in particular for videos)
 - face regions may be translated from Lr format to the Photo Station compatible format (useful for Photo Station versions < 6.5)
 - GPS info (in particular for videos)
+- Lr location tags (country, state, city, etc.) can be combined to a single PS location tag
 
-Last, but not least Photo StatLr allows you to synch back metadata that were added to a photo/video in Photo Station:
+Also, Photo StatLr allows you to synch back metadata that were added to a photo/video in Photo Station:
 - title and description
 - ratings and color labels
 - keywords / keyword hierarchies
 - face regions
 - GPS info
+
+Photo StatLr also supports the synchronization of comments added via Photo Station - either private comments or public  comments on public shared photos. 
