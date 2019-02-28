@@ -1,5 +1,3 @@
-# Publish and Export: video upload and conversions
-
 # Video support in Lightroom
 Lightroom supports various video formats, but only in Library mode. So, you may tag videos and set various metadata or keywords for videos, or apply some limited video editing functions such as trimming, white balance adjustments or tone control. When you export videos you may decide to export the original video or the processed version of the video. If you decide to export the processed version, you may choose between DPX and H.264 (aka MP4) and various 'quality' settings, which actually define both the output quality and resolution. If you want to export the processed version you should always choose H.264, because otherwise Photo StatLr will have to do a second conversion of the already converted video. Explanation is following.
 
