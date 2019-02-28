@@ -30,12 +30,15 @@ You will find these presets as "Custom Presets" in the "Video" section of the Ex
 Photo StatLr video conversion presets are shown in the Photo StatLr section of the Export/Publish Service section as Video Quality settings (see above) and used by Photo StatLr during conversion of the primary and/or additional video. Video quality settings are stored as JSON array in a presets file in the Plugin directory. A preset includes the following parameters:
 - id - its position within the JSON array
 - name - shown in the Photo StatLr quality settings listboxes
-- optional comment - just for your information
-- audio encoder command line options for ffmpeg
-- video encoder command line options for ffmpeg
-- optional second pass video encoder command line options for ffmpeg
-- optional generic input command line options for ffmpeg
-- optional generic output command line options for ffmpeg
+- comment - just for your information (optional)
+- __audio encoder options__ for ffmpeg
+- __video encoder options__ for ffmpeg
+- __second pass video encoder options__ for ffmpeg (optional)
+- __input options__ for ffmpeg (optional)
+- __output options__ for ffmpeg (optional)
+
+Photo StatLr will build the ffmpeg command line from video-specific and configured options as follows:<br>
+> ffmpeg -noautorotate [__<input_options>__] -i <input_filename> -y <rotation_options> __<audio_options>__ [-pass 1|-pass 2] __<video_options>__ <size_options> <metadata_options> [__<output_options>__] <output_filename>
 
 ## Photo StatLr video conversion presets - customization
 Photo StatLr comes with a reasonable number of presets allowing you to define some typical quality settings for video conversions. 
