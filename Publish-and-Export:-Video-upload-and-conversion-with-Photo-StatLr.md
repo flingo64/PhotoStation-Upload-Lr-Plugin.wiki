@@ -1,16 +1,17 @@
 # Video support in Lightroom
-Lightroom supports various video formats, but only in Library mode. So, you may tag videos and set various metadata or keywords for videos, or apply some limited video editing functions such as trimming, white balance adjustments or tone control. When you export videos you may decide to export the original video or the processed version of the video. If you decide to export the processed version, you may choose between DPX and H.264 (aka MP4) and various 'quality' settings, which actually define both the output quality and resolution. If you want to export the processed version you should always choose H.264, because otherwise Photo StatLr will have to do a second conversion of the already converted video. Explanation is following.
+Lightroom supports various video formats, but only in Library mode. So, you may tag videos and set various metadata or keywords for videos, or apply some limited video editing functions such as trimming, white balance adjustments or tone control. When you export videos you may decide to export the original video or the processed version of the video. If you decide to export the processed version, you may choose between DPX and H.264 and various 'quality' settings, which actually define both the output quality and resolution. If you want to export the processed version you should always choose H.264, because otherwise Photo StatLr will have to do a second conversion of the already converted video. Explanation is following.
 
 # Video support in Photo Station
-Photo Station supports uploading/downloading of videos in various formats, but may play back videos in MP4 format only. It allows videos to be accompanied by an additional video in a different resolution, so that you may choose the resolution when you play back the video. When you download a video from Photo Station, you'll always get the primary/original video.
+Photo Station supports uploading/downloading of videos in various formats, but may play back videos in MP4 / H.264 format only. It allows videos to be accompanied by an additional video in a different resolution, so that you may choose the resolution when you play back the video. When you download a video from Photo Station, you'll always get the primary/original video.
 
 # Video support in Photo StatLr
-Photo StatLr supports not only uploading of MP4 videos but of virtually any video format to Photo Station. Photo StatLr takes whatever it gets from the Lr video export task (see above: processed video, called the primary video here) and will automatically detect and convert Non-MP4 videos (in case you configured Lr video handling as 'Original') to MP4 videos. It will upload the primary video (let's say in avi format) plus the converted MP4 video in that case. As a consequence you may then:
+Photo StatLr supports not only uploading of MP4 videos but of virtually any video format to Photo Station. Photo StatLr takes whatever it gets from the Lr video export task (see above: processed video, called the primary video here) and will automatically detect and convert Non-MP4/H.264 videos (in case you configured Lr video handling as 'Original') to MP4 videos. It will upload the primary video (let's say in avi format) plus the converted MP4/H.264 video in that case. As a consequence you may then:
 - download the primary video (e.g. in avi format) from Photo Station and
-- play back the converted primary MP4 video
+- play back the converted primary MP4/H.264 video
 
 Photo StatLr will also convert the primary video, even if it is already MP4 in the following cases:
-- the video is rotated as indicated by the embedde video metadata and you enabled hard rotation
+- the video stream codec is not H.264
+- the video is rotated as indicated by the embedded video metadata and you enabled hard rotation
 - the video is rotated as indicated by one of the keywords 'Rotate-90', 'Rotate-180', 'Rotate-270' (so-called meta-rotated) and you enabled hard rotation
 - you have choosen 'Always convert' for the original video (e.g. because you want to export a lower quality version of the original video)
 
