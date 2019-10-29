@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/22-Error-Publish-recordPublishedPhotoUrl%20-%20must%20be%20called%20after%20recordPublishedPhotoId.md).
