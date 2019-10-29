@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/07-Publish-Some%20words%20on%20the%20two%20way%20sync%20of%20metadata.md).

@@ -1,1 +1,0 @@
-Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/08-Publish-Some%20comments%20on%20comments.md).
