@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/21-Error-Publish%20and%20Export-Running%20out%20of%20disk%20space%20when%20uploading%20large%20amounts%20of%20photos.md).
