@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/05-Publish-How%20to%20mirror%20and%20publish%20an%20existing%20Collection%20Set%20hierarchy.md).
