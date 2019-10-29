@@ -1,1 +1,1 @@
-Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/01-Why%20should%20I%20use%20this%20plugin.md)
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/01-Why%20should%20I%20use%20this%20plugin.md).
