@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/06-Publish-Managing%20Photo%20Station%20Shared%20Albums%20in%20Lightroom%20via%20Photo%20StatLr.md).
