@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/30-Contributions-How%20to%20contribute%20a%20translation%20for%20Photo%20StatLr.md).
