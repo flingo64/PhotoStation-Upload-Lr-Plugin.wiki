@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/20-Error-Export-How%20to%20resume%20after%20an%20interrupted%20upload.md).
