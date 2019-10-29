@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/03-Publish%20and%20Export-How%20to%20use%20metadata%20placeholders%20in%20Target%20Album%20or%20Rename%20Photos%20To%20definitions.md).
