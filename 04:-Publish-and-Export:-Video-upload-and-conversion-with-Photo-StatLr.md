@@ -1,0 +1,1 @@
+Moved to [Documentation](https://github.com/flingo64/PhotoStation-Upload-Lr-Plugin/blob/master/Documentation/04-Publish%20and%20Export-Video%20upload%20and%20conversion%20with%20Photo%20StatLr.md).
